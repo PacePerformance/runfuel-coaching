@@ -88,13 +88,14 @@
   ],
   "founder": {"@type": "Person", "name": "Matze", "jobTitle": "Laufcoach, Fitnesstrainer und Ernährungsberater"},
   "sameAs": ["https://www.instagram.com/matzeisrunning"],
-  "priceRange": "0–150 €",
+  "priceRange": "0–109 €",
   "makesOffer": [
     {"@type": "Offer", "name": "Kostenloses Erstgespräch", "price": "0", "priceCurrency": "EUR"},
-    {"@type": "Offer", "name": "Marathon-Trainingsplan", "price": "150", "priceCurrency": "EUR"},
-    {"@type": "Offer", "name": "Halbmarathon-Trainingsplan", "price": "120", "priceCurrency": "EUR"},
-    {"@type": "Offer", "name": "Ernährungsberatung", "price": "79", "priceCurrency": "EUR"},
-    {"@type": "Offer", "name": "Fitness- und Krafttraining", "price": "79", "priceCurrency": "EUR"}
+    {"@type": "Offer", "name": "Laufbeginner-Coaching", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "69", "priceCurrency": "EUR", "unitText": "Monat"}},
+    {"@type": "Offer", "name": "Coaching Erstes Race (10 km, Halbmarathon, Marathon)", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "89", "priceCurrency": "EUR", "unitText": "Monat"}},
+    {"@type": "Offer", "name": "Performance-Coaching für Fortgeschrittene (Bestzeit)", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "109", "priceCurrency": "EUR", "unitText": "Monat"}},
+    {"@type": "Offer", "name": "Kraft- und Fitness-Session (60 Min)", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "79", "priceCurrency": "EUR", "unitText": "Session"}},
+    {"@type": "Offer", "name": "Ernährungsberatung (Nutrition), 60 Min", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "69", "priceCurrency": "EUR", "unitText": "Session"}}
   ]
 }
 </script>
@@ -584,6 +585,21 @@ details.racelist .races{margin-top:8px}
 .offer{border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px;background:var(--paper);transition:border-color .25s,opacity .25s;min-width:0}
 .offer.feat{border:2px solid var(--ink)}
 .offer.dim{opacity:.38}
+/* Monatspakete: breite Erstgespräch-Karte oben, darunter 4 Pakete im 2er-Raster */
+.offer-wide{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin-bottom:14px;background:var(--panel);border-color:var(--panel)}
+.offer-wide .ow-main{display:flex;flex-direction:column;gap:12px;flex:1;min-width:min(100%,320px)}
+.offer-wide .ow-side{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.offers.pk{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pk-text{margin:0;font-size:15.5px;line-height:1.55;color:var(--muted);max-width:none}
+.offers.pk .pk-text{flex:1}
+.offer-wide .top{justify-content:flex-start;gap:16px}
+.pk-h{font-family:var(--f-display);font-weight:800;font-stretch:84%;text-transform:uppercase;font-size:24px;margin:44px 0 16px;padding-top:16px;border-top:2px solid var(--ink)}
+.pk-h span{font-family:var(--f-mono);font-size:13px;font-weight:400;letter-spacing:.1em;color:var(--muted);text-transform:none}
+.pk-note{margin:22px 0 0;font-size:15px;color:var(--muted)}
+.pk-note b{color:var(--ink)}
+.offers.pk3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:980px){.offers.pk3{grid-template-columns:1fr}}
+@media (max-width:640px){.offers.pk{grid-template-columns:1fr}}
 .offer .top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:22px}
 .badge{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--panel);color:var(--muted);white-space:nowrap}
 .badge.red{background:var(--signal);color:var(--on-signal)}
@@ -1060,79 +1076,87 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px}
 <!-- COACHING -->
 <!-- ===================================================================
      COACHING & PREISE
-     1) FILTER-KNÖPFE (goals): Jeder Knopf hat ein Kürzel in data-goal:
-          all = alle, first = erster Marathon, pb = neue Bestzeit,
-          fit = fit neben dem Job
-     2) ANGEBOTS-KARTEN (offer): In data-goals="first pb" steht, bei welchen
-        Filtern die Karte sichtbar bleibt (Kürzel mit Leerzeichen getrennt).
-        Die anderen Karten werden beim Filtern blass.
+     Aufbau: oben das kostenlose Erstgespräch (breite Karte), darunter
+     zwei Gruppen: Laufcoaching (Monatspakete) und Kraft & Ernährung
+     (Preise pro Session). Jede Karte ist eine <article class="offer">.
 
-     PREIS ÄNDERN: In der Karte die Zahl in <b>150 €</b> ändern UND
+     PREIS ÄNDERN: In der Karte die Zahl in <b>69 €</b> ändern UND
      zusätzlich unten im KONTAKT-Formular beim passenden "chip"
-     (data-price="150" und der Text "ab 150 €"). Sonst stimmen Karte und
-     Formular nicht überein.
+     (data-price="69" und der kleine Text darunter). Sonst stimmen Karte
+     und Formular nicht überein. Im Google-Steckbrief oben im <head>
+     (makesOffer) steht der Preis ebenfalls.
 
-     NEUES ANGEBOT: Eine ganze <article class="offer"> ... </article>
+     NEUES PAKET: Eine ganze <article class="offer"> ... </article>
      kopieren, Texte anpassen. data-pick="..." muss genau dem data-val
      eines chips im Kontaktformular entsprechen, damit der Knopf dort das
-     richtige Angebot vorauswählt.
+     richtige Paket vorauswählt.
 
      Hervorgehobene Karte: class="offer feat". Rotes Etikett: class="badge red".
      =================================================================== -->
 <section class="sec" id="coaching">
   <div class="wrap">
     <div class="sec-head">
-      <div class="stack"><div class="eyebrow">Coaching &amp; Preise</div><h2 class="display">Wähle dein<br>Ziel<span class="red">.</span></h2></div>
-      <p class="lead muted">Jedes Paket ist auf dich zugeschnitten. Wenn du unsicher bist, fang mit dem kostenlosen Erstgespräch an.</p>
+      <div class="stack"><div class="eyebrow">Coaching &amp; Preise</div><h2 class="display">Wähle deinen<br>Weg<span class="red">.</span></h2></div>
+      <p class="lead muted">Kein Plan von der Stange: Dein Laufcoaching buchst du monatlich, und ich begleite dich so lange, wie du mich brauchst. Kraft und Ernährung buchst du pro Session. Wenn du unsicher bist, was passt, starte mit dem kostenlosen Erstgespräch.</p>
     </div>
-    <div class="goals" role="group" aria-label="Nach Ziel filtern">
-      <button class="goal" type="button" aria-pressed="true" data-goal="all">Alle Angebote</button>
-      <button class="goal" type="button" aria-pressed="false" data-goal="first">Mein erster Marathon</button>
-      <button class="goal" type="button" aria-pressed="false" data-goal="pb">Neue Bestzeit</button>
-      <button class="goal" type="button" aria-pressed="false" data-goal="fit">Fit und stark neben dem Job</button>
-    </div>
-    <div class="offers">
-      <article class="offer" data-goals="first pb fit">
-        <div class="top"><span class="badge">Kostenlos</span><span class="dur">30 Min</span></div>
+
+    <article class="offer offer-wide">
+      <div class="ow-main">
+        <div class="top"><span class="badge">Kostenlos</span><span class="dur">30 Min · unverbindlich</span></div>
         <h3>Erstgespräch</h3>
+        <p class="pk-text">Wir lernen uns kennen, schauen auf dein Ziel und deinen Alltag und finden heraus, welches Paket zu dir passt.</p>
+      </div>
+      <div class="ow-side">
         <div class="price"><b>0 €</b></div>
-        <ul><li>Ziele und Wünsche besprechen</li><li>Analyse deiner Situation</li><li>Empfehlung und nächste Schritte</li></ul>
         <a class="btn signal" href="#kontakt" data-pick="Erstgespräch">Termin anfragen</a>
+      </div>
+    </article>
+
+    <h3 class="pk-h">Laufcoaching <span>· monatlich</span></h3>
+    <div class="offers pk pk3">
+      <article class="offer">
+        <div class="top"><span class="badge">Einstieg</span><span class="dur">4–12 Wochen</span></div>
+        <h3>Laufbeginner</h3>
+        <p class="pk-text">Ich begleite dich vom ersten Lauf bis zu deinem ersten Ziel. Wir legen den Fokus auf die Basics, damit dein Start gelingt und Laufen zur Gewohnheit wird.</p>
+        <div class="price">ab <b>69 €</b> / Monat</div>
+        <ul><li>Wochenplan in der App, passend zu deinem Alltag</li><li>Richtiges Tempo und saubere Lauftechnik</li><li>Wöchentlicher Check-in und Anpassung</li><li>Direkter Kontakt bei Fragen</li></ul>
+        <a class="btn" href="#kontakt" data-pick="Laufbeginner">Anfragen</a>
       </article>
-      <article class="offer feat" data-goals="first pb">
-        <div class="top"><span class="badge red">Beliebt</span><span class="dur">12–20 Wochen</span></div>
-        <h3>Marathon</h3>
-        <div class="price">ab <b>150 €</b> / Plan</div>
-        <ul><li>Individueller Trainingsplan in der App</li><li>Wöchentliche Anpassungen</li><li>Tapering und Rennernährung</li><li>Direkter Kontakt zu mir</li></ul>
-        <a class="btn" href="#kontakt" data-pick="Marathon">Anfragen</a>
+      <article class="offer feat">
+        <div class="top"><span class="badge red">Beliebt</span><span class="dur">8–16 Wochen</span></div>
+        <h3>Erstes Race</h3>
+        <p class="pk-text">Ob erster 10-km-Lauf, erster Halbmarathon oder erster Marathon: Ich bringe dich gut vorbereitet an den Start und stark ins Ziel. Du hast schon ein Rennen im Blick? Super, dann helfe ich dir mit meiner Erfahrung auch bei der Planung drumherum. Noch kein Ziel? Wir finden gemeinsam das passende Rennen, gern auch eines der World Marathon Majors.</p>
+        <div class="price">ab <b>89 €</b> / Monat</div>
+        <ul><li>Individueller Plan bis zum Renntag</li><li>Wöchentliche Anpassung an deinen Alltag</li><li>Tapering, Renntaktik und Verpflegung</li><li>Rennwahl und Planung rund ums Event, auch für Majors</li></ul>
+        <a class="btn" href="#kontakt" data-pick="Erstes Race">Anfragen</a>
       </article>
-      <article class="offer" data-goals="first pb">
-        <div class="top"><span class="badge">Ein- und Umsteiger</span><span class="dur">8–12 Wochen</span></div>
-        <h3>Halbmarathon</h3>
-        <div class="price">ab <b>120 €</b> / Plan</div>
-        <ul><li>Strukturierter Trainingsplan</li><li>Tipps zur Laufökonomie</li><li>Wettkampfstrategie</li><li>Ernährungsgrundlagen</li></ul>
-        <a class="btn" href="#kontakt" data-pick="Halbmarathon">Anfragen</a>
+      <article class="offer">
+        <div class="top"><span class="badge">Fortgeschrittene</span><span class="dur">ab 8 Wochen</span></div>
+        <h3>Performance</h3>
+        <p class="pk-text">Du läufst schon länger und willst eine neue Bestzeit, oder du suchst frischen Input für deinen Plan? Ich setze die Methoden ein, mit denen ich selbst auf 2:35&nbsp;h gekommen bin, und passe sie genau an dich an. Dein Ziel ist ein World Marathon Major? Aus Tokyo, Boston und Berlin weiß ich, worauf es dort ankommt.</p>
+        <div class="price">ab <b>109 €</b> / Monat</div>
+        <ul><li>Trainingsbereiche aus deinen Daten (Uhr, Strava)</li><li>Periodisierung bis zum Zielrennen</li><li>Wöchentliche Analyse und Anpassung</li><li>Pacing, Tapering und Verpflegung, auch für Majors</li></ul>
+        <a class="btn" href="#kontakt" data-pick="Performance">Anfragen</a>
       </article>
-      <article class="offer" data-goals="pb fit">
-        <div class="top"><span class="badge">Fuel</span><span class="dur">60 Min</span></div>
-        <h3>Ernährung</h3>
-        <div class="price">ab <b>79 €</b> / Termin</div>
-        <ul><li>Analyse und Beratung</li><li>Ernährung im Alltag</li><li>Strategie für den Renntag</li><li>Carbo-Loading-Protokoll</li></ul>
-        <a class="btn" href="#kontakt" data-pick="Ernährung">Anfragen</a>
-      </article>
-      <article class="offer" data-goals="fit">
+    </div>
+
+    <h3 class="pk-h">Kraft &amp; Ernährung <span>· pro Session</span></h3>
+    <div class="offers pk">
+      <article class="offer">
         <div class="top"><span class="badge">Strength</span><span class="dur">60 Min</span></div>
         <h3>Kraft &amp; Fitness</h3>
-        <div class="price">ab <b>79 €</b> / Termin</div>
-        <ul><li>Individueller Kraftplan</li><li>Für zuhause oder das Studio</li><li>Laufkraft und Stabilität</li><li>Muskelaufbau</li></ul>
-        <a class="btn" href="#kontakt" data-pick="Kraft">Anfragen</a>
+        <p class="pk-text">Du willst neben dem Laufen auch Kraft aufbauen? Gute Entscheidung! Ob Schwachstellen stärken, Verletzungen vorbeugen oder Muskeln aufbauen: Als langjähriger Fitnesstrainer schmiede ich dir einen Plan, der zu dir passt.</p>
+        <div class="price"><b>79 €</b> / Session</div>
+        <ul><li>Persönliche Session mit Technik-Einweisung</li><li>Individueller Kraftplan, im Studio oder zuhause</li><li>Laufspezifische Kraft und Verletzungsprophylaxe</li><li>5er-Karte: 355 € (71 € pro Session)</li></ul>
+        <a class="btn" href="#kontakt" data-pick="Kraft &amp; Fitness">Anfragen</a>
       </article>
-      <article class="offer" data-goals="pb fit">
-        <div class="top"><span class="badge">Ausgebucht</span><span class="dur">Premium</span></div>
-        <h3>Rundum-Paket</h3>
-        <div class="price">Warteliste</div>
-        <ul><li>Training, Ernährung und Rennvorbereitung</li><li>Wöchentliche Beratung</li><li>WhatsApp-Support</li><li>Videocalls</li></ul>
-        <a class="btn" href="#kontakt" data-pick="Warteliste Rundum">Auf die Warteliste</a>
+      <article class="offer">
+        <div class="top"><span class="badge">Fuel</span><span class="dur">60 Min</span></div>
+        <h3>Nutrition</h3>
+        <p class="pk-text">Als lizenzierter Ernährungsberater kenne ich die Verwirrung um „die gesunde Ernährung“. Wir folgen nicht blind dem nächsten Hype, sondern konzentrieren uns aufs Wesentliche: deine Ernährung im Alltag und rund ums Training, abgestimmt auf dich.</p>
+        <div class="price"><b>69 €</b> / Session</div>
+        <ul><li>Analyse deiner aktuellen Ernährung</li><li>Folgetermine nach Bedarf</li><li>Alltagstaugliche Empfehlungen statt Diät</li><li>Essen rund ums Training und Wettkampfverpflegung</li></ul>
+        <a class="btn" href="#kontakt" data-pick="Nutrition">Anfragen</a>
       </article>
     </div>
   </div>
@@ -1311,11 +1335,11 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px}
              Der sichtbare Text steht zwischen > und < bzw. in <small>. -->
         <div class="chips" role="group" aria-label="Angebot wählen">
           <button type="button" class="chip" data-val="Erstgespräch" data-svc="Erstgespräch (kostenlos)" data-dur="30 Min" data-price="0" aria-pressed="true">Erstgespräch<small>30 Min · kostenlos</small></button>
-          <button type="button" class="chip" data-val="Marathon" data-svc="Marathon Trainingsplan" data-dur="90 Min" data-price="150" aria-pressed="false">Marathon<small>12–20 Wochen · ab 150 €</small></button>
-          <button type="button" class="chip" data-val="Halbmarathon" data-svc="Halbmarathon Paket" data-dur="60 Min" data-price="120" aria-pressed="false">Halbmarathon<small>8–12 Wochen · ab 120 €</small></button>
-          <button type="button" class="chip" data-val="Ernährung" data-svc="Ernährungsberatung" data-dur="60 Min" data-price="79" aria-pressed="false">Ernährung<small>60 Min · ab 79 €</small></button>
-          <button type="button" class="chip" data-val="Kraft" data-svc="Fitness &amp; Krafttraining" data-dur="60 Min" data-price="79" aria-pressed="false">Kraft &amp; Fitness<small>60 Min · ab 79 €</small></button>
-          <button type="button" class="chip" data-val="Warteliste Rundum" data-svc="Rundum-Paket Warteliste" data-dur="90 Min" data-price="0" aria-pressed="false">Rundum-Paket<small>Warteliste</small></button>
+          <button type="button" class="chip" data-val="Laufbeginner" data-svc="Laufbeginner (Monatspaket)" data-dur="4–12 Wochen" data-price="69" aria-pressed="false">Laufbeginner<small>4–12 Wochen · ab 69 €/Monat</small></button>
+          <button type="button" class="chip" data-val="Erstes Race" data-svc="Erstes Race (Monatspaket)" data-dur="8–16 Wochen" data-price="89" aria-pressed="false">Erstes Race<small>8–16 Wochen · ab 89 €/Monat</small></button>
+          <button type="button" class="chip" data-val="Performance" data-svc="Performance (Monatspaket)" data-dur="ab 8 Wochen" data-price="109" aria-pressed="false">Performance<small>Fortgeschrittene · ab 109 €/Monat</small></button>
+          <button type="button" class="chip" data-val="Kraft &amp; Fitness" data-svc="Kraft &amp; Fitness (Session)" data-dur="60 Min" data-price="79" aria-pressed="false">Kraft &amp; Fitness<small>60 Min · 79 €/Session</small></button>
+          <button type="button" class="chip" data-val="Nutrition" data-svc="Nutrition (Session)" data-dur="60 Min" data-price="69" aria-pressed="false">Nutrition<small>60 Min · 69 €/Session</small></button>
         </div>
         <div class="field"><label for="c-goal">Dein Ziel (optional)</label><input id="c-goal" type="text" placeholder="z. B. Berlin Marathon 2027 unter 3:30"></div>
         <div class="formnav"><span></span><button type="button" class="btn signal" id="next">Weiter <span class="arr">→</span></button></div>
