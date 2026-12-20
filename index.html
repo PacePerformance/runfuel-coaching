@@ -91,8 +91,8 @@
   "priceRange": "0–109 €",
   "makesOffer": [
     {"@type": "Offer", "name": "Kostenloses Erstgespräch", "price": "0", "priceCurrency": "EUR"},
-    {"@type": "Offer", "name": "Laufbeginner-Coaching", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "69", "priceCurrency": "EUR", "unitText": "Monat"}},
-    {"@type": "Offer", "name": "Coaching Erstes Race (10 km, Halbmarathon, Marathon)", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "89", "priceCurrency": "EUR", "unitText": "Monat"}},
+    {"@type": "Offer", "name": "Basic – Laufcoaching für Einsteiger", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "69", "priceCurrency": "EUR", "unitText": "Monat"}},
+    {"@type": "Offer", "name": "Advanced – Laufcoaching für 10 km, Halbmarathon und Marathon", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "89", "priceCurrency": "EUR", "unitText": "Monat"}},
     {"@type": "Offer", "name": "Performance-Coaching für Fortgeschrittene (Bestzeit)", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "109", "priceCurrency": "EUR", "unitText": "Monat"}},
     {"@type": "Offer", "name": "Kraft- und Fitness-Session (60 Min)", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "79", "priceCurrency": "EUR", "unitText": "Session"}},
     {"@type": "Offer", "name": "Ernährungsberatung (Nutrition), 60 Min", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "69", "priceCurrency": "EUR", "unitText": "Session"}}
@@ -1116,19 +1116,19 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px}
     <div class="offers pk pk3">
       <article class="offer">
         <div class="top"><span class="badge">Einstieg</span><span class="dur">4–12 Wochen</span></div>
-        <h3>Laufbeginner</h3>
+        <h3>Basic</h3>
         <p class="pk-text">Jedes großes Abenteuer beginnt mit einem einzigen Schritt, ich betreue dich in der Einstiegsphase und wir legen den Fokus auf die Basics, damit dein Start gelingt und Laufen zur Gewohnheit wird.</p>
         <div class="price">ab <b>69 €</b> / Monat</div>
         <ul><li>Wochenplan in der App, passend zu deinem Alltag</li><li>Richtiges Tempo finden und Übungen für saubere Lauftechnik</li><li>Wöchentlicher Check-in und Anpassung</li><li>Direkter Kontakt bei Fragen</li></ul>
-        <a class="btn" href="#kontakt" data-pick="Laufbeginner">Anfragen</a>
+        <a class="btn" href="#kontakt" data-pick="Basic">Anfragen</a>
       </article>
       <article class="offer feat">
         <div class="top"><span class="badge red">Beliebt</span><span class="dur">8–16 Wochen</span></div>
-        <h3>Erstes Race</h3>
+        <h3>Advanced</h3>
         <p class="pk-text">Ob erster 10-km-Lauf, erster Halbmarathon oder erster Marathon: Ich bringe dich gut vorbereitet an den Start und stark ins Ziel. Du hast schon ein Rennen im Blick? Super, dann helfe ich dir mit meiner Erfahrung auch bei der Planung drumherum. Noch kein konkretes Laufevent? Kein Problem, wir finden gemeinsam das passende Rennen für dich.</p>
         <div class="price">ab <b>89 €</b> / Monat</div>
         <ul><li>Individueller Plan bis zum Renntag</li><li>Wöchentliche Anpassung</li><li>Tapering, Renntaktik und Verpflegung</li><li>Rennwahl und Planung rund ums Event</li></ul>
-        <a class="btn" href="#kontakt" data-pick="Erstes Race">Anfragen</a>
+        <a class="btn" href="#kontakt" data-pick="Advanced">Anfragen</a>
       </article>
       <article class="offer">
         <div class="top"><span class="badge">Fortgeschrittene</span><span class="dur">ab 8 Wochen</span></div>
@@ -1335,8 +1335,8 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px}
              Der sichtbare Text steht zwischen > und < bzw. in <small>. -->
         <div class="chips" role="group" aria-label="Angebot wählen">
           <button type="button" class="chip" data-val="Erstgespräch" data-svc="Erstgespräch (kostenlos)" data-dur="30 Min" data-price="0" aria-pressed="true">Erstgespräch<small>30 Min · kostenlos</small></button>
-          <button type="button" class="chip" data-val="Laufbeginner" data-svc="Laufbeginner (Monatspaket)" data-dur="4–12 Wochen" data-price="69" aria-pressed="false">Laufbeginner<small>4–12 Wochen · ab 69 €/Monat</small></button>
-          <button type="button" class="chip" data-val="Erstes Race" data-svc="Erstes Race (Monatspaket)" data-dur="8–16 Wochen" data-price="89" aria-pressed="false">Erstes Race<small>8–16 Wochen · ab 89 €/Monat</small></button>
+          <button type="button" class="chip" data-val="Basic" data-svc="Basic (Monatspaket)" data-dur="4–12 Wochen" data-price="69" aria-pressed="false">Basic<small>4–12 Wochen · ab 69 €/Monat</small></button>
+          <button type="button" class="chip" data-val="Advanced" data-svc="Advanced (Monatspaket)" data-dur="8–16 Wochen" data-price="89" aria-pressed="false">Advanced<small>8–16 Wochen · ab 89 €/Monat</small></button>
           <button type="button" class="chip" data-val="Performance" data-svc="Performance (Monatspaket)" data-dur="ab 8 Wochen" data-price="109" aria-pressed="false">Performance<small>Fortgeschrittene · ab 109 €/Monat</small></button>
           <button type="button" class="chip" data-val="Kraft &amp; Fitness" data-svc="Kraft &amp; Fitness (Session)" data-dur="60 Min" data-price="79" aria-pressed="false">Kraft &amp; Fitness<small>60 Min · 79 €/Session</small></button>
           <button type="button" class="chip" data-val="Nutrition" data-svc="Nutrition (Session)" data-dur="60 Min" data-price="69" aria-pressed="false">Nutrition<small>60 Min · 69 €/Session</small></button>
